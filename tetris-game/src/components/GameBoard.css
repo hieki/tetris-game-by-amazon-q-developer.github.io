@@ -1,0 +1,22 @@
+.game-board {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #333;
+  background-color: #000;
+  padding: 2px;
+}
+
+.board-row {
+  display: flex;
+}
+
+.board-cell {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #444;
+  box-sizing: border-box;
+}
+
+.board-cell.filled {
+  border: 1px solid #333;
+}
