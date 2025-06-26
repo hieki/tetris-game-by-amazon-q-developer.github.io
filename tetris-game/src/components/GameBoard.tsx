@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { CellType, TetrominoShape, Position } from '../types';
-import { placePiece } from '../gameLogic';
+import { createDisplayBoard } from '../gameLogic';
 import './GameBoard.css';
 
 interface GameBoardProps {
@@ -18,8 +18,7 @@ const GameBoard: React.FC<GameBoardProps> = ({
 }) => {
   // 現在のピースを含むボードを作成
   const displayBoard = React.useMemo(() => {
-    if (!currentPiece) return board;
-    return placePiece(board, currentPiece, currentPosition);
+    return createDisplayBoard(board, currentPiece, currentPosition);
   }, [board, currentPiece, currentPosition]);
 
   // セルの色を取得

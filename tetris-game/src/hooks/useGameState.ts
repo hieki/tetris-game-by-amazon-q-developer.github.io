@@ -9,7 +9,8 @@ import {
   clearLines,
   calculateScore,
   calculateLevel,
-  getDropSpeed
+  getDropSpeed,
+  getSafeInitialPosition
 } from '../gameLogic';
 import { getRandomTetromino, rotateTetromino } from '../tetrominoes';
 
@@ -68,6 +69,7 @@ export const useGameState = () => {
         return prevState;
       }
 
+      // 一番下まで落とす位置を計算
       let newY = prevState.currentPosition.y;
       while (isValidPosition(
         prevState.board,
@@ -77,23 +79,11 @@ export const useGameState = () => {
         newY++;
       }
 
-      return {
-        ...prevState,
-        currentPosition: { ...prevState.currentPosition, y: newY }
-      };
-    });
-  }, []);
-
-  // ピースを固定して新しいピースを生成
-  const lockPiece = useCallback(() => {
-    setGameState(prevState => {
-      if (!prevState.currentPiece) return prevState;
-
       // ピースをボードに配置
       const newBoard = placePiece(
         prevState.board,
         prevState.currentPiece,
-        prevState.currentPosition
+        { x: prevState.currentPosition.x, y: newY }
       );
 
       // 行を削除
@@ -105,16 +95,17 @@ export const useGameState = () => {
       const newScore = prevState.score + calculateScore(linesCleared, prevState.level);
 
       // 新しいピースの初期位置
-      const newPosition: Position = { x: Math.floor(10 / 2) - 1, y: 0 };
+      const nextPiece = prevState.nextPiece || getRandomTetromino();
+      const newPiecePosition = getSafeInitialPosition(nextPiece);
 
       // ゲームオーバー判定
-      const gameOver = !isValidPosition(clearedBoard, prevState.nextPiece!, newPosition);
+      const gameOver = !isValidPosition(clearedBoard, nextPiece, newPiecePosition);
 
       return {
         ...prevState,
         board: clearedBoard,
-        currentPiece: prevState.nextPiece,
-        currentPosition: newPosition,
+        currentPiece: nextPiece,
+        currentPosition: newPiecePosition,
         nextPiece: getRandomTetromino(),
         score: newScore,
         level: newLevel,
@@ -136,18 +127,50 @@ export const useGameState = () => {
         y: prevState.currentPosition.y + 1
       };
 
+      // 下に移動できる場合は移動
       if (isValidPosition(prevState.board, prevState.currentPiece, newPosition)) {
         return {
           ...prevState,
           currentPosition: newPosition
         };
-      } else {
-        // ピースが着地したので固定
-        setTimeout(lockPiece, 0);
-        return prevState;
       }
+
+      // 移動できない場合はピースを固定して新しいピースを生成
+      // ピースをボードに配置
+      const newBoard = placePiece(
+        prevState.board,
+        prevState.currentPiece,
+        prevState.currentPosition
+      );
+
+      // 行を削除
+      const { newBoard: clearedBoard, linesCleared } = clearLines(newBoard);
+
+      // スコアとレベルを更新
+      const newLines = prevState.lines + linesCleared;
+      const newLevel = calculateLevel(newLines);
+      const newScore = prevState.score + calculateScore(linesCleared, prevState.level);
+
+      // 新しいピースの初期位置
+      const nextPiece = prevState.nextPiece || getRandomTetromino();
+      const newPiecePosition = getSafeInitialPosition(nextPiece);
+
+      // ゲームオーバー判定
+      const gameOver = !isValidPosition(clearedBoard, nextPiece, newPiecePosition);
+
+      return {
+        ...prevState,
+        board: clearedBoard,
+        currentPiece: nextPiece,
+        currentPosition: newPiecePosition,
+        nextPiece: getRandomTetromino(),
+        score: newScore,
+        level: newLevel,
+        lines: newLines,
+        gameOver
+      };
     });
-  }, [lockPiece]);
+  }, []);
 
   // ゲームをリセット
   const resetGame = useCallback(() => {
@@ -194,7 +217,7 @@ export const useGameState = () => {
     return () => {
       cancelAnimationFrame(animationId);
     };
-  }, [gameState.gameOver, gameState.paused, gameState.level, moveDown]);
+  }, [gameState.gameOver, gameState.paused, gameState.level]);
 
   return {
     gameState,
