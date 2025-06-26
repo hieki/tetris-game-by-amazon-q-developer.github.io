@@ -12,6 +12,7 @@ import {
   getDropSpeed,
 } from '../gameLogic';
 import { getRandomTetromino, rotateTetromino } from '../tetrominoes';
+import { soundEffects } from '../audio/soundEffects';
 
 export const useGameState = () => {
   const [gameState, setGameState] = useState<GameState>(createInitialGameState);
@@ -33,6 +34,11 @@ export const useGameState = () => {
       if (
         isValidPosition(prevState.board, prevState.currentPiece, newPosition)
       ) {
+        // カチッ！移動音を再生（横移動のみ）
+        if (deltaX !== 0) {
+          soundEffects.playMoveSound();
+        }
+
         return {
           ...prevState,
           currentPosition: newPosition,
@@ -59,6 +65,9 @@ export const useGameState = () => {
           prevState.currentPosition
         )
       ) {
+        // ピロッ！回転音を再生
+        soundEffects.playRotateSound();
+
         return {
           ...prevState,
           currentPiece: rotatedPiece,
@@ -87,6 +96,9 @@ export const useGameState = () => {
         newY++;
       }
 
+      // バシューン！ハードドロップ音を再生
+      soundEffects.playDropSound();
+
       // ピースをボードに配置
       const newBoard = placePiece(prevState.board, prevState.currentPiece, {
         x: prevState.currentPosition.x,
@@ -96,11 +108,22 @@ export const useGameState = () => {
       // 行を削除
       const { newBoard: clearedBoard, linesCleared } = clearLines(newBoard);
 
+      // 行削除音を再生
+      if (linesCleared > 0) {
+        soundEffects.playLineClearSound(linesCleared);
+      }
+
       // スコアとレベルを更新
       const newLines = prevState.lines + linesCleared;
       const newLevel = calculateLevel(newLines);
+      const prevLevel = prevState.level;
       const newScore =
         prevState.score + calculateScore(linesCleared, prevState.level);
+
+      // レベルアップ音を再生
+      if (newLevel > prevLevel) {
+        soundEffects.playLevelUpSound();
+      }
 
       // 新しいピースの初期位置
       const nextPiece = prevState.nextPiece || getRandomTetromino();
@@ -112,6 +135,11 @@ export const useGameState = () => {
         nextPiece,
         newPiecePosition
       );
+
+      // ゲームオーバー音を再生
+      if (gameOver) {
+        soundEffects.playGameOverSound();
+      }
 
       return {
         ...prevState,
@@ -150,6 +178,9 @@ export const useGameState = () => {
       }
 
       // 移動できない場合はピースを固定して新しいピースを生成
+      // バシューン！ピース落下音を再生
+      soundEffects.playDropSound();
+
       // ピースをボードに配置
       const newBoard = placePiece(
         prevState.board,
@@ -160,11 +191,27 @@ export const useGameState = () => {
       // 行を削除
       const { newBoard: clearedBoard, linesCleared } = clearLines(newBoard);
 
+      // 行削除音を再生
+      if (linesCleared > 0) {
+        soundEffects.playLineClearSound(linesCleared);
+      }
+
+      // 行削除音を再生
+      if (linesCleared > 0) {
+        soundEffects.playLineClearSound(linesCleared);
+      }
+
       // スコアとレベルを更新
       const newLines = prevState.lines + linesCleared;
       const newLevel = calculateLevel(newLines);
+      const prevLevel = prevState.level;
       const newScore =
         prevState.score + calculateScore(linesCleared, prevState.level);
+
+      // レベルアップ音を再生
+      if (newLevel > prevLevel) {
+        soundEffects.playLevelUpSound();
+      }
 
       // 新しいピースの初期位置
       const nextPiece = prevState.nextPiece || getRandomTetromino();
@@ -176,6 +223,11 @@ export const useGameState = () => {
         nextPiece,
         newPiecePosition
       );
+
+      // ゲームオーバー音を再生
+      if (gameOver) {
+        soundEffects.playGameOverSound();
+      }
 
       return {
         ...prevState,

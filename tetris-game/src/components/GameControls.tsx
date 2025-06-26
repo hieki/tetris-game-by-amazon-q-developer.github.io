@@ -2,6 +2,7 @@
 
 import React from 'react';
 import './GameControls.css';
+import { soundEffects } from '../audio/soundEffects';
 
 interface GameControlsProps {
   gameOver: boolean;
@@ -16,6 +17,14 @@ const GameControls: React.FC<GameControlsProps> = ({
   onPause,
   onReset,
 }) => {
+  const [soundEnabled, setSoundEnabled] = React.useState(
+    soundEffects.isEnabled()
+  );
+
+  const handleToggleSound = () => {
+    const newState = soundEffects.toggleSound();
+    setSoundEnabled(newState);
+  };
   return (
     <div className="game-controls">
       <div className="control-buttons">
@@ -57,6 +66,16 @@ const GameControls: React.FC<GameControlsProps> = ({
           <span className="key">R</span>
           <span>Reset</span>
         </div>
+      </div>
+
+      <div className="game-buttons">
+        <button onClick={onPause} disabled={gameOver}>
+          {paused ? 'Resume' : 'Pause'}
+        </button>
+        <button onClick={onReset}>Reset</button>
+        <button onClick={handleToggleSound} className="sound-button">
+          {soundEnabled ? '🔊 Sound ON' : '🔇 Sound OFF'}
+        </button>
       </div>
     </div>
   );
