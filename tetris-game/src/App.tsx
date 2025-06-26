@@ -1,8 +1,8 @@
-import Tetris from './components/Tetris'
-import './App.css'
+import Tetris from './components/Tetris';
+import './App.css';
 
 function App() {
-  return <Tetris />
+  return <Tetris />;
 }
 
-export default App
+export default App;

@@ -19,7 +19,7 @@ const NextPiece: React.FC<NextPieceProps> = ({ nextPiece }) => {
       '#00FF00', // 4: S-piece (緑)
       '#FF0000', // 5: Z-piece (赤)
       '#0000FF', // 6: J-piece (青)
-      '#FFA500'  // 7: L-piece (オレンジ)
+      '#FFA500', // 7: L-piece (オレンジ)
     ];
     return colors[cellType] || colors[0];
   };
@@ -46,8 +46,9 @@ const NextPiece: React.FC<NextPieceProps> = ({ nextPiece }) => {
                 key={`${x}-${y}`}
                 className={`preview-cell ${cell !== 0 ? 'filled' : ''}`}
                 style={{
-                  backgroundColor: cell !== 0 ? getCellColor(nextPiece.color) : 'transparent',
-                  border: cell !== 0 ? '1px solid #333' : 'none'
+                  backgroundColor:
+                    cell !== 0 ? getCellColor(nextPiece.color) : 'transparent',
+                  border: cell !== 0 ? '1px solid #333' : 'none',
                 }}
               />
             ))}

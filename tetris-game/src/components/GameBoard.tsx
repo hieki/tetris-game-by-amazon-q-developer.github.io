@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { CellType, TetrominoShape, Position } from '../types';
-import { createDisplayBoard } from '../gameLogic';
+import { placePiece } from '../gameLogic';
 import './GameBoard.css';
 
 interface GameBoardProps {
@@ -14,11 +14,12 @@ interface GameBoardProps {
 const GameBoard: React.FC<GameBoardProps> = ({
   board,
   currentPiece,
-  currentPosition
+  currentPosition,
 }) => {
   // 現在のピースを含むボードを作成
   const displayBoard = React.useMemo(() => {
-    return createDisplayBoard(board, currentPiece, currentPosition);
+    if (!currentPiece) return board;
+    return placePiece(board, currentPiece, currentPosition);
   }, [board, currentPiece, currentPosition]);
 
   // セルの色を取得
@@ -31,7 +32,7 @@ const GameBoard: React.FC<GameBoardProps> = ({
       '#00FF00', // 4: S-piece (緑)
       '#FF0000', // 5: Z-piece (赤)
       '#0000FF', // 6: J-piece (青)
-      '#FFA500'  // 7: L-piece (オレンジ)
+      '#FFA500', // 7: L-piece (オレンジ)
     ];
     return colors[cellType] || colors[0];
   };
@@ -46,7 +47,7 @@ const GameBoard: React.FC<GameBoardProps> = ({
               className={`board-cell ${cell !== 0 ? 'filled' : ''}`}
               style={{
                 backgroundColor: getCellColor(cell),
-                border: cell !== 0 ? '1px solid #333' : '1px solid #444'
+                border: cell !== 0 ? '1px solid #333' : '1px solid #444',
               }}
             />
           ))}

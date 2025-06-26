@@ -14,7 +14,7 @@ const GameControls: React.FC<GameControlsProps> = ({
   gameOver,
   paused,
   onPause,
-  onReset
+  onReset,
 }) => {
   return (
     <div className="game-controls">
@@ -26,14 +26,11 @@ const GameControls: React.FC<GameControlsProps> = ({
         >
           {paused ? 'Resume' : 'Pause'}
         </button>
-        <button
-          className="control-button reset-button"
-          onClick={onReset}
-        >
+        <button className="control-button reset-button" onClick={onReset}>
           Reset
         </button>
       </div>
-      
+
       <div className="instructions">
         <h4>Controls:</h4>
         <div className="instruction-item">

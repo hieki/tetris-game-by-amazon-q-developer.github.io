@@ -17,7 +17,7 @@ const Tetris: React.FC = () => {
     rotatePiece,
     dropPiece,
     resetGame,
-    togglePause
+    togglePause,
   } = useGameState();
 
   // キーボード入力の処理
@@ -28,13 +28,13 @@ const Tetris: React.FC = () => {
     onRotate: rotatePiece,
     onDrop: dropPiece,
     onPause: togglePause,
-    onReset: resetGame
+    onReset: resetGame,
   });
 
   const stats = {
     score: gameState.score,
     level: gameState.level,
-    lines: gameState.lines
+    lines: gameState.lines,
   };
 
   return (
@@ -42,7 +42,7 @@ const Tetris: React.FC = () => {
       <div className="tetris-header">
         <h1>Tetris</h1>
       </div>
-      
+
       <div className="tetris-game">
         <div className="game-area">
           <div className="game-board-container">
@@ -59,7 +59,7 @@ const Tetris: React.FC = () => {
             />
           </div>
         </div>
-        
+
         <div className="game-sidebar">
           <NextPiece nextPiece={gameState.nextPiece} />
           <GameStats stats={stats} />

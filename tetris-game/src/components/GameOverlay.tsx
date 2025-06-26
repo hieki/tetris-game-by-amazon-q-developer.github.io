@@ -14,7 +14,7 @@ const GameOverlay: React.FC<GameOverlayProps> = ({
   gameOver,
   paused,
   score,
-  onReset
+  onReset,
 }) => {
   if (!gameOver && !paused) {
     return null;
