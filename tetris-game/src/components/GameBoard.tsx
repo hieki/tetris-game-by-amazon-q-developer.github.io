@@ -1,7 +1,7 @@
 // ゲームボードコンポーネント
 
 import React from 'react';
-import { CellType, TetrominoShape, Position } from '../types';
+import type { CellType, TetrominoShape, Position } from '../types';
 import { placePiece } from '../gameLogic';
 import './GameBoard.css';
 

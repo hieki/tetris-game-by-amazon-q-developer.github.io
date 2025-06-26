@@ -1,7 +1,7 @@
 // 次のピース表示コンポーネント
 
 import React from 'react';
-import { TetrominoShape, CellType } from '../types';
+import type { TetrominoShape, CellType } from '../types';
 import './NextPiece.css';
 
 interface NextPieceProps {

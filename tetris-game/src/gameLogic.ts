@@ -1,6 +1,6 @@
 // テトリスのゲームロジック
 
-import { CellType, Position, TetrominoShape, GameState } from './types';
+import type { CellType, Position, TetrominoShape, GameState } from './types';
 import { getRandomTetromino } from './tetrominoes';
 
 // ゲームボードの定数

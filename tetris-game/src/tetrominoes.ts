@@ -1,6 +1,6 @@
 // テトロミノの定義
 
-import { TetrominoShape } from './types';
+import type { TetrominoShape } from './types';
 
 // テトロミノの形状定義
 export const TETROMINOES: TetrominoShape[] = [

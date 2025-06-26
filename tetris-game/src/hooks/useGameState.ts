@@ -1,7 +1,7 @@
 // ゲーム状態管理のカスタムフック
 
 import { useState, useCallback, useEffect, useRef } from 'react';
-import { GameState, Position } from '../types';
+import type { GameState, Position } from '../types';
 import {
   createInitialGameState,
   isValidPosition,

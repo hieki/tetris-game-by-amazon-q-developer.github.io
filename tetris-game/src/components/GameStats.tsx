@@ -1,7 +1,7 @@
 // ゲーム統計表示コンポーネント
 
 import React from 'react';
-import { GameStats as GameStatsType } from '../types';
+import type { GameStats as GameStatsType } from '../types';
 import './GameStats.css';
 
 interface GameStatsProps {
