@@ -1,69 +1,73 @@
-# React + TypeScript + Vite
+# 🎮 Tetris Game by Amazon Q Developer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Web Audio APIで作られた本格的なテトリスゲームです。
 
-Currently, two official plugins are available:
+## 🎵 特徴
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **完全なテトリス体験**: 7種類のテトロミノ、行削除、レベルアップ、スコアシステム
+- **8bit風効果音**: Web Audio APIによる軽量で高品質なサウンド
+- **レスポンシブデザイン**: デスクトップ・モバイル対応
+- **モダンな技術スタック**: React 18 + TypeScript + Vite
 
-## Expanding the ESLint configuration
+## 🎯 ゲームの遊び方
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### キーボード操作
+- **←→**: ピース移動
+- **↓**: ソフトドロップ
+- **↑**: ピース回転
+- **Enter**: ハードドロップ
+- **P**: 一時停止
+- **R**: リセット
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 効果音
+- **バシューン！**: ピース落下時
+- **ピロッ！**: ピース回転時
+- **カチッ！**: ピース移動時
+- **キュイーン！**: 行削除時
+- **ファンファーレ！**: レベルアップ時
+- **ブーン...**: ゲームオーバー時
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## 🚀 プレイ
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**[🎮 今すぐプレイ！](https://hieki.github.io/tetris-game-by-amazon-q-developer.github.io/)**
+
+## 🛠️ 技術スタック
+
+- **React 18**: UIライブラリ
+- **TypeScript**: 型安全性
+- **Vite**: 高速ビルドツール
+- **Web Audio API**: リアルタイム音声合成
+- **CSS3**: アニメーション・レスポンシブデザイン
+- **ESLint + Prettier**: コード品質管理
+
+## 🏗️ ローカル開発
+
+```bash
+# 依存関係のインストール
+npm install
+
+# 開発サーバー起動
+npm run dev
+
+# ビルド
+npm run build
+
+# プレビュー
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📝 開発履歴
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **基本ゲーム実装**: React + TypeScriptでテトリスロジック
+2. **UI/UX改善**: レスポンシブデザイン・アニメーション
+3. **コード品質向上**: ESLint + Prettier導入
+4. **効果音システム**: Web Audio APIによる8bit風サウンド
+5. **GitHub Pages公開**: 自動デプロイ設定
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🎨 作成者
+
+Amazon Q Developer と共同開発
+
+---
+
+**楽しいテトリス体験をお楽しみください！** 🎮✨
